@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Task Master</title>
+{% endblock %}
+
+{% block body %}
+<div class="content">
+
+    <h1 style="text-align: center;">Task Master</h1>
+
+    {% if tasks|length == 0 %}
+        <h4 style="text-align: center;">There are no tasks. Create one below!</h4>
+    {% else %}
+        <table border="1" style="margin: auto;">
+            <tr>
+                <th>Task</th>
+                <th>Added</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for task in tasks %}
+            <tr>
+                <td>{{ task.content }}</td>
+                <td>{{ task.date_created.strftime('%Y-%m-%d') }}</td>
+                <td>
+                    <a href="/delete/{{ task.id }}">Delete</a>
+                    <br>
+                    <!-- remove update if not implemented -->
+                    <!-- <a href="/update/{{ task.id }}">Update</a> -->
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+    {% endif %}
+
+    <br>
+
+    <div class="form" style="text-align: center;">
+        <form action="/" method="POST">
+            <input type="text" name="content" id="content" placeholder="Enter a task">
+            <input type="submit" value="Add Task">
+        </form>
+    </div>
+
+</div>
+{% endblock %}
